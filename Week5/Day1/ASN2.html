@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+	<body>
+		<h1>Employee Registration</h1>
+		<p>Please complete the form to register a new employee.</p>
+		<form action="ASN1.html">
+			<fieldset>
+				<legend>Personal Information</legend>
+				<label for="firstname">First Name *</label>
+				<input type="text" id ="firstname" required>
+				<br>
+				<label for="lastname">Last Name *</label>
+				<input type="text" id="lastname" required>
+				<br>
+				<label for="dob">Date of Birth *</label>
+				<input type="date" id="dob" required>
+				<div>
+					<p>Gender *</p>
+					<input type="radio" id="male" name="gender" required>
+					<label for="male">Male</label>
+					<input type="radio" id="female" name="gender">
+					<label for="female">Female</label>
+					<input type="radio" id="other" name="gender">
+					<label for="other">Other</label>
+				</div>
+			</fieldset>
+			
+			<fieldset>
+				<legend>Contact Information</legend>
+				<label for="email">Email Address *</label>
+				<input id="email" type="email" required>
+				<br>
+				<label for="phone">Mobile Number *</label>
+				<input id="phone" type="tel" required>
+				<br>
+				<label for="address">Address</label>
+				<textarea id="address"></textarea>
+				<br>
+				<label for="city">City</label>
+				<input id="city" type="text">
+				<br>
+				<label for="post">Postal Code</label>
+				<input id="post" type="text" pattern="[0-9]{5}" title="5-digit ZIP code">
+			</fieldset>
+			
+			<fieldset>
+				<legend>Employment Information</legend>
+				<label for="eid">Employee ID *</label>
+				<input type="text" id="eid" required>
+				<br>
+				<label for="department">Department *</label>
+				<select id="department" required><option>IT</option> <option>HR</option> <option>Engineering</option></select>
+				<br>
+				<label for="title">Job Title *</label>
+				<input type="text" id="title" required>
+				<br>
+				<label for="doj">Date of Joining *</label>
+				<input type="date" id="doj" required>
+				<br>
+				<label for="salary">Annual Salary ($)</label>
+				<input type="number" id="salary" required>
+				<br>
+				<label for="etype">Employment Type *</label>
+				<select id="etype" required><option>Salary</option><option>Contractor</option></select>
+			</fieldset>
+			
+			<fieldset>
+				<legend>Additional Details</legend>
+				<label for="photo">Upload Employee Photo</label>
+				<br>
+				<input type="file" id="photo">
+				<br>
+				<label for="photo">Choose an image file.</label>
+				<br>
+				<label for="cardColor">Preferred ID Card Color</label>
+				<input type="color" id="cardColor">
+				<br>
+				<label for="exp">Years of Experience: </label> <!--I don't think I can update a number here without js...-->
+				<input type="range" id="exp">
+				<p>Skills</p>
+				<div>
+					<input type="checkbox" id="java" name="skills">
+					<label for="java">Java</label>
+					<input type="checkbox" id="python" name="skills">
+					<label for="python">Python</label>
+					<input type="checkbox" id="react" name="skills">
+					<label for="react">React</label>
+					<input type="checkbox" id="sql" name="skills">
+					<label for="sql">SQL</label>
+					<input type="checkbox" id="cloud" name="skills">
+					<label for="cloud">Cloud</label>
+				</div>
+			</fieldset>
+			<input type="checkbox" id="confirm" required>
+			<label for="confirm">I confirm that the information provided is correct. *</label>
+			<br>
+			<button type="reset">Clear Form</button>
+			<button type="submit">Register Employee</button>
+		</form>
+	</body>
+</html>
