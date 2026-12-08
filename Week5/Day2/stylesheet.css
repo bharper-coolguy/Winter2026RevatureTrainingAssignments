@@ -1,0 +1,82 @@
+:root{
+	--alternate-color:rgb(204, 196, 244);
+}
+
+body {
+	font-family : "Segoe UI", sans-serif;
+	color: #1f2333;
+	background-color: #f7f7fb;
+	margin: 0;
+	line-height: 1.6;
+}
+
+h1 {
+	font-size: 3rem;
+	text-align: center;
+}
+
+/* There are no a elements to style in the registration form... */
+
+* {
+	box-sizing: border-box;
+}
+
+h1, h2, h3 {
+	color: #3b2a8f;
+	line-height:1.2;
+}
+
+legend {
+	font-size: 1.5rem;
+	font-weight: bold;
+}
+
+.instructions {
+	font-size: 1.1rem;
+	font-style: italic;
+}
+
+.btn {
+	display:inline-block;
+	padding: 0.6rem 1.4rem;
+	border-radius:999px;
+}
+
+#clear {
+	background-color:rgb(255, 128, 128);
+}
+
+#finish{
+	background-color: rgb(128, 255, 0);
+}
+
+fieldset {
+	border-radius: 12px;
+	margin: 0.5rem 2%;
+	background-color:rgb(128, 255, 255);
+}
+
+legend ~ label {
+	font-weight:bold;
+}
+
+.flexboxExample {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 5rem;
+}
+
+.flexboxContents li:nth-child(odd){
+	background-color:var(--alternate-color);
+}
+
+.grid-example {
+	display: grid;
+	grid-template-columns:repeat(auto-fit, minmax(250px, 1fr));
+	gap: 1.5rem;
+}
+
+#featured {
+	grid-column: span 2;
+	font-style: italic;
+}

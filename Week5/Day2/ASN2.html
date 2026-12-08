@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<link rel="stylesheet" href="stylesheet.css">
+	</head>
+	<body>
+		<h1>Employee Registration</h1>
+		<p class="instructions">Please complete the form to register a new employee.</p>
+		<form action="ASN1.html">
+			<fieldset>
+				<legend>Personal Information</legend>
+				<label for="firstname">First Name *</label>
+				<input class="fsInput" type="text" id ="firstname" required>
+				<br>
+				<label for="lastname">Last Name *</label>
+				<input class="fsInput" type="text" id="lastname" required>
+				<br>
+				<label for="dob">Date of Birth *</label>
+				<input class="fsInput" type="date" id="dob" required>
+				<div class="fsInput">
+					<p>Gender *</p>
+					<input type="radio" id="male" name="gender" required>
+					<label for="male">Male</label>
+					<input type="radio" id="female" name="gender">
+					<label for="female">Female</label>
+					<input type="radio" id="other" name="gender">
+					<label for="other">Other</label>
+				</div>
+			</fieldset>
+			
+			<fieldset>
+				<legend>Contact Information</legend>
+				<label for="email">Email Address *</label>
+				<input class="fsInput" id="email" type="email" required>
+				<br>
+				<label for="phone">Mobile Number *</label>
+				<input class="fsInput" id="phone" type="tel" required>
+				<br>
+				<label for="address">Address</label>
+				<textarea class="fsInput" id="address"></textarea>
+				<br>
+				<label for="city">City</label>
+				<input class="fsInput" id="city" type="text">
+				<br>
+				<label for="post">Postal Code</label>
+				<input class="fsInput" id="post" type="text" pattern="[0-9]{5}" title="5-digit ZIP code">
+			</fieldset>
+			
+			<fieldset>
+				<legend>Employment Information</legend>
+				<label for="eid">Employee ID *</label>
+				<input class="fsInput" type="text" id="eid" required>
+				<br>
+				<label for="department">Department *</label>
+				<select class="fsInput" id="department" required><option>IT</option> <option>HR</option> <option>Engineering</option></select>
+				<br>
+				<label for="title">Job Title *</label>
+				<input class="fsInput" type="text" id="title" required>
+				<br>
+				<label for="doj">Date of Joining *</label>
+				<input class="fsInput" type="date" id="doj" required>
+				<br>
+				<label for="salary">Annual Salary ($)</label>
+				<input class="fsInput" type="number" id="salary" required>
+				<br>
+				<label for="etype">Employment Type *</label>
+				<select class="fsInput" id="etype" required><option>Salary</option><option>Contractor</option></select>
+			</fieldset>
+			
+			<fieldset>
+				<legend>Additional Details</legend>
+				<label for="photo">Upload Employee Photo</label>
+				<br>
+				<input type="file" id="photo">
+				<br>
+				<label for="photo">Choose an image file.</label>
+				<br>
+				<label for="cardColor">Preferred ID Card Color</label>
+				<input type="color" id="cardColor">
+				<br>
+				<label for="exp">Years of Experience: </label> <!--I don't think I can update a number here without js...-->
+				<input type="range" id="exp">
+				<p>Skills</p>
+				<div>
+					<input type="checkbox" id="java" name="skills">
+					<label for="java">Java</label>
+					<input type="checkbox" id="python" name="skills">
+					<label for="python">Python</label>
+					<input type="checkbox" id="react" name="skills">
+					<label for="react">React</label>
+					<input type="checkbox" id="sql" name="skills">
+					<label for="sql">SQL</label>
+					<input type="checkbox" id="cloud" name="skills">
+					<label for="cloud">Cloud</label>
+				</div>
+			</fieldset>
+			<input type="checkbox" id="confirm" required>
+			<label for="confirm">I confirm that the information provided is correct. *</label>
+			<br>
+			<button type="reset" class="btn" id="clear">Clear Form</button>
+			<button type="submit" class="btn" id="finish">Register Employee</button>
+		</form>
+		
+		<div class="flexboxExample">
+			<ul class="flexboxContents">
+				<li>Item 1</li>
+				<li>Item 2</li>
+				<li>Item 3</li>
+				<li>Item 4</li>
+				<li>Item 5</li>
+				<li>Item 6</li>
+				<li>Item 7</li>
+				<li>Item 8</li>
+				<li>Item 9</li>
+				<li>Item 10</li>
+			</ul>
+			<ul class="flexboxContents">
+				<li>Item 1</li>
+				<li>Item 2</li>
+				<li>Item 3</li>
+				<li>Item 4</li>
+				<li>Item 5</li>
+				<li>Item 6</li>
+				<li>Item 7</li>
+				<li>Item 8</li>
+				<li>Item 9</li>
+				<li>Item 10</li>
+			</ul>
+			<ul class="flexboxContents">
+				<li>Item 1</li>
+				<li>Item 2</li>
+				<li>Item 3</li>
+				<li>Item 4</li>
+				<li>Item 5</li>
+				<li>Item 6</li>
+				<li>Item 7</li>
+				<li>Item 8</li>
+				<li>Item 9</li>
+				<li>Item 10</li>
+			</ul>
+		</div>
+		
+		<div class="grid-example">
+			<p id="featured">Lorem ipsum dolor sit amet, consectetur adipiscing elit. 
+				Quisque in eleifend augue. Vestibulum ante ipsum primis 
+				in faucibus orci luctus et ultrices posuere cubilia curae; 
+				Morbi nec odio quis odio ultricies sagittis. Phasellus 
+				ultricies tincidunt sapien accumsan interdum. Donec 
+				scelerisque nunc eu velit ultrices vulputate. Phasellus 
+				condimentum pretium ligula iaculis ultricies. Aliquam id 
+				gravida est. Duis tincidunt, massa non maximus sagittis, 
+				erat turpis pellentesque lectus, nec placerat mauris quam 
+				quis odio. Maecenas volutpat sollicitudin elit ac tempus. 
+				Duis dignissim cursus molestie. Duis non faucibus mauris, 
+				sit amet maximus lacus. Aliquam interdum nunc ligula. Nulla 
+				vestibulum sit amet ligula in lacinia. 
+			</p>
+			<p>Cras faucibus auctor massa non auctor. Ut id auctor ligula. 
+				Nam fermentum tempor mollis. Quisque placerat tortor velit, 
+				eget malesuada nunc consectetur eget. Morbi cursus, velit 
+				tempor luctus dignissim, dolor turpis congue elit, vitae rutrum 
+				mauris arcu ac eros. Donec tincidunt, erat vel maximus dapibus, 
+				lorem dui porta eros, nec porta mauris diam eu nisi. Nam at nibh 
+				ipsum. In porta varius tellus, sagittis posuere libero tempus eget. 
+				Duis sodales lobortis malesuada. Integer condimentum odio eu 
+				aliquet vestibulum. Donec fringilla in neque ut porttitor. Fusce 
+				interdum augue leo, at semper sapien ultricies quis. Vestibulum 
+				sed faucibus quam, eget fermentum nisl. 
+			</p>
+			<p>Ut ac convallis arcu, ac consequat risus. Etiam ut nisi enim. 
+				Ut dapibus dapibus mi laoreet gravida. Aliquam erat volutpat. 
+				Mauris vehicula finibus sapien et dignissim. Duis id est id 
+				mauris dignissim mattis. In nec placerat metus, eget volutpat 
+				ex. Ut at velit vulputate, interdum lectus et, tincidunt urna. 
+			</p>
+			<p>Sed id nisi massa. Nulla at eleifend risus. In auctor 
+				facilisis eros a ornare. Morbi nisl turpis, bibendum ut eleifend 
+				tempor, sollicitudin eu ex. Morbi risus ligula, posuere a ultrices 
+				in, vulputate ut dui. Suspendisse interdum arcu eros, et volutpat 
+				mauris hendrerit eu. Donec vehicula, quam eu condimentum varius, 
+				odio nibh porttitor dolor, et imperdiet metus leo quis ante. 
+				Aenean laoreet eu lacus ac varius. Curabitur cursus vulputate 
+				quam vitae elementum. In dictum nulla nec ante sodales, eget 
+				cursus velit vulputate. Mauris sagittis non est quis sollicitudin. 
+				Aenean a iaculis nibh. 
+			</p>
+			<p>Phasellus nec consequat ipsum, a vehicula neque. Cras accumsan 
+				luctus justo a tincidunt. Praesent faucibus magna elit, nec 
+				rutrum justo pretium non. Aliquam erat volutpat. Vivamus vitae 
+				mi a magna imperdiet varius non vel libero. Aliquam sed felis et 
+				nunc pretium pulvinar eget maximus ex. Donec consectetur tortor 
+				volutpat sapien vulputate ultricies. Nulla posuere lorem eu nisl 
+				pharetra, a facilisis justo iaculis. Duis augue tortor, tempus 
+				eget commodo sit amet, sollicitudin sed ligula. Sed at lacinia 
+				felis. Cras pulvinar sit amet lectus vitae tincidunt. Cras vitae 
+				mauris lacus. 
+			</p>
+			<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut 
+				sodales hendrerit felis at pharetra. Nam rhoncus justo at venenatis 
+				tincidunt. Pellentesque convallis aliquam eleifend. Vestibulum ante
+				 ipsum primis in faucibus orci luctus et ultrices posuere cubilia 
+				 curae; Suspendisse ut felis eu metus vulputate finibus. Vivamus 
+				 vel tempus risus. Vivamus tristique purus at nulla vulputate 
+				 pulvinar. Donec nec scelerisque arcu, ornare convallis tellus. 
+				 Aenean condimentum a erat sed sagittis. Nullam hendrerit urna id 
+				 odio viverra, sit amet placerat mi rutrum. Quisque interdum nibh 
+				 metus, interdum sagittis sem finibus scelerisque. Donec sapien 
+				 enim, pharetra quis velit in, congue imperdiet metus. 
+			 </p>
+		</div>
+	</body>
+</html>
