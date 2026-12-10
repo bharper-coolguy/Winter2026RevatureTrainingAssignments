@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>To-Do List</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <h1>TO-DOS:</h1>
+        <label for="nameField">Enter task here: </label>
+        <input id="nameField" type="text">
+        <br>
+        <button id="addItem">Add To-Do</button>
+        <hr>
+        <ul id="toDoList">
+            <!--<li id="example"><input type="checkbox">Sample Item <button id="exampleDelete">Delete</button></li>-->
+        </ul>
+
+        <script>
+            let nameField = document.getElementById("nameField");
+            let addItem = document.getElementById("addItem");
+            let toDoList = document.getElementById("toDoList");
+
+            let listItems = [];
+
+            addItem.addEventListener("click", (event) =>{
+                if (nameField.value.length === 0) {
+                    alert("No item entered!");
+                } else if (listItems.find((ele) => nameField.value === ele) !== undefined){
+                    alert("Duplicate entries are not allowed!");
+                } else {
+                    let newLi = document.createElement("li");
+                    newLi.className = "todoItem"
+                    newLi.id = nameField.value;
+                    newLi.innerHTML = `<input class="check" type="checkbox">${nameField.value}<button class="deleteBtn" id=${nameField.value + "Delete"}>Delete</button>`;
+                    toDoList.appendChild(newLi);
+                    listItems.push(nameField.value);
+
+                    let newLiDeleteButton = newLi.lastChild;
+                    newLiDeleteButton.addEventListener("click", (event) =>{
+                        let index = listItems.findIndex((ele) => newLi.textContent.split(" ")[0] === ele);
+                        listItems.splice(index,1);
+                        newLi.remove();
+                    });
+
+                    let newLiCheckbox = newLi.firstChild;
+                    newLiCheckbox.addEventListener("click", (event) => {
+                        strikethrough(newLiCheckbox);
+                    })
+                }
+                nameField.value = "";
+            });
+
+            function strikethrough(checkbox){
+                if(checkbox.checked) {
+                    checkbox.parentElement.style = "text-decoration: line-through;";
+                } else {
+                    checkbox.parentElement.style = "text-decoration: none;";
+                }
+            }
+
+        </script>
+    </body>
+</html>

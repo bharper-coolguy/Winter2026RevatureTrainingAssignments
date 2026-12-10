@@ -1,0 +1,30 @@
+ul {
+    list-style: none;
+    padding-left:0;
+}
+
+.deleteBtn{
+    margin-left: 10px;
+    margin-right: 10px;
+}
+
+.check {
+    margin-right:10px;
+}
+
+
+ul li:nth-child(even){
+    background-color:rgb(183, 210, 211);
+}
+
+ul li:nth-child(odd){
+    background-color:rgb(131, 179, 180);
+}
+
+h1{
+    text-align: center;
+}
+
+:root{
+    background-color: aliceblue;
+}
