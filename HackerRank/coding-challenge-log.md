@@ -5,3 +5,5 @@
 | 3 | Java If-Else | Easy | 12/10/26 | Java | HackerRank | Yes |
 | 4 | Java Stdin and Stdout II | Easy | 12/10/26 | Java | HackerRank | Yes |
 | 5 | Java Output Formatting | Easy | 12/11/26 | Java | HackerRank | Yes |
+| 6 | Java Loops I | Easy | 12/15/26 | Java | HackerRank | Yes |
+| 7 | Java Loops II | Easy | 12/15/26 | Java | HackerRank | Yes |
