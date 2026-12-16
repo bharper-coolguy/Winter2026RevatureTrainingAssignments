@@ -7,3 +7,4 @@
 | 5 | Java Output Formatting | Easy | 12/11/26 | Java | HackerRank | Yes |
 | 6 | Java Loops I | Easy | 12/15/26 | Java | HackerRank | Yes |
 | 7 | Java Loops II | Easy | 12/15/26 | Java | HackerRank | Yes |
+| 8 | Java Datatypes | Easy | 12/16/26 | Java | HackerRank | Yes |
