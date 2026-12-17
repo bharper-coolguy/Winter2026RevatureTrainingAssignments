@@ -1,0 +1,430 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>DBConnection.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">BankingManagementSystem</a> &gt; <a href="index.source.html" class="el_package">com.banking.database</a> &gt; <span class="el_source">DBConnection.java</span></div><h1>DBConnection.java</h1><pre class="source lang-java linenums">package com.banking.database;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Savepoint;
+import java.sql.Timestamp;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
+
+import com.banking.model.Account;
+import com.banking.model.CurrentAccount;
+import com.banking.model.Customer;
+import com.banking.model.SavingsAccount;
+import com.banking.model.Transaction;
+import com.banking.utility.TransactionNumberGenerator;
+
+<span class="fc" id="L21">public class DBConnection {</span>
+	public Connection getConnection() {
+<span class="fc" id="L23">		String dbURL = &quot;jdbc:mysql://localhost:3306/banking?useSSL=false&amp;allowPublicKeyRetrieval=true&quot;;</span>
+<span class="fc" id="L24">		String dbUser = &quot;banker&quot;;</span>
+<span class="fc" id="L25">		String dbPass = &quot;strong_password&quot;;</span>
+		
+		try {
+<span class="fc" id="L28">			Connection conn = DriverManager.getConnection(dbURL,dbUser,dbPass);</span>
+<span class="fc bfc" id="L29" title="All 2 branches covered.">			if (conn != null) {</span>
+<span class="fc" id="L30">				return conn;</span>
+			} else {
+<span class="fc" id="L32">				System.out.println(&quot;Incorrect Credentials for database&quot;);</span>
+			}
+<span class="fc" id="L34">		} catch (SQLException e) {</span>
+<span class="fc" id="L35">			System.out.println(e);</span>
+		}
+<span class="fc" id="L37">		return null;</span>
+	}
+	
+	// Note that all db methods throw SQLException so that errors are
+	// are propagated back to the main customer interface loop.
+	
+	// Return the customer's id, or -1 if something went wrong
+	public int createCustomer(Customer c) throws SQLException {
+		//insert a new customer into the db
+<span class="fc" id="L46">		String insertSql = &quot;INSERT INTO Customers &quot;</span>
+				+ &quot;(CustomerName, Email, Phone) &quot;
+				+ &quot;VALUES (?, ?, ?);&quot;;
+<span class="fc" id="L49">		String retrieveSql = &quot;SELECT * FROM Customers WHERE Email = ?&quot;;</span>
+<span class="fc" id="L50">		try (	Connection conn = getConnection();</span>
+<span class="fc" id="L51">				PreparedStatement ps = conn.prepareStatement(insertSql);</span>
+<span class="fc" id="L52">				PreparedStatement ps2 = conn.prepareStatement(retrieveSql);</span>
+		) {
+<span class="fc" id="L54">			ps.setString(1, c.getCustomer_name());</span>
+<span class="fc" id="L55">			ps.setString(2, c.getEmail());</span>
+<span class="fc" id="L56">			ps.setString(3, c.getPhone());</span>
+<span class="fc" id="L57">			ps2.setString(1, c.getEmail());</span>
+<span class="fc" id="L58">			int rowsUpd = ps.executeUpdate();</span>
+			
+			// If a row was added, retrieve it to get the id
+<span class="fc bfc" id="L61" title="All 2 branches covered.">			if (rowsUpd == 1) {</span>
+<span class="fc" id="L62">				try (ResultSet rs = ps2.executeQuery();){</span>
+<span class="fc bfc" id="L63" title="All 2 branches covered.">					if (rs.next()) {</span>
+<span class="fc" id="L64">						Customer returnC = mapCustomer(rs);</span>
+<span class="fc" id="L65">						return returnC.getCustomer_id();</span>
+					}
+				}
+			}
+<span class="pc bpc" id="L69" title="2 of 4 branches missed.">		}</span>
+<span class="fc" id="L70">		return -1;</span>
+	}
+	
+	// Method to execute an entire transfer inside a transaction for atomicity
+	// Should return the transaction from the sender's point of view so that we can print it
+	public Transaction executeTransfer(long sendNum, long receiveNum, double amount) throws SQLException{
+		// Already verified that the sending account has a sufficient balance
+		// Figure out what the starting balances are for sender and receiver
+<span class="fc" id="L78">		double senderBalance = checkBalanceByAccNum(sendNum);</span>
+<span class="fc" id="L79">		double receiverBalance = checkBalanceByAccNum(receiveNum);</span>
+		
+<span class="fc" id="L81">		double newSenderBalance = senderBalance - amount;</span>
+<span class="fc" id="L82">		double newReceiverBalance = receiverBalance + amount;</span>
+		
+<span class="fc" id="L84">		String getFinishedTransaction = &quot;SELECT * FROM Transactions WHERE AccountNumber=? AND TransactionReference=?;&quot;;</span>
+		// Begin the transaction
+<span class="fc" id="L86">		try(Connection conn = getConnection()){</span>
+<span class="fc" id="L87">			conn.setAutoCommit(false);</span>
+<span class="fc" id="L88">			Savepoint transferStart = conn.setSavepoint();</span>
+<span class="fc" id="L89">			try (PreparedStatement ps = conn.prepareStatement(getFinishedTransaction);) {</span>
+				// Set up a savepoint here to roll back to if db isn't
+				// correct at the end
+
+				// Deduct the amount from the sender
+<span class="fc" id="L94">				updateAccountBalanceByAccNum(newSenderBalance, sendNum, conn);</span>
+
+				// Add the amount to the receiver
+<span class="fc" id="L97">				updateAccountBalanceByAccNum(newReceiverBalance, receiveNum, conn);</span>
+
+				// Make the transactions
+<span class="fc" id="L100">				long trRefNum = TransactionNumberGenerator.getNextTransaction();</span>
+<span class="fc" id="L101">				String trRef = tRefBuilder(trRefNum, sendNum, receiveNum);</span>
+<span class="fc" id="L102">				Transaction sender = new Transaction(sendNum, &quot;TRANSFER&quot;, amount, trRef);</span>
+<span class="fc" id="L103">				Transaction receiver = new Transaction(receiveNum, &quot;TRANSFER&quot;, amount, trRef);</span>
+
+				// Send the transactions to the database
+<span class="fc" id="L106">				createTransaction(sender, conn);</span>
+<span class="fc" id="L107">				createTransaction(receiver, conn);</span>
+				// Commit changes, if there are any.
+<span class="fc" id="L109">				conn.commit();</span>
+				// For convenience, turn auto commit back on for getting
+				// the transaction
+<span class="fc" id="L112">				conn.setAutoCommit(true);</span>
+<span class="fc" id="L113">				ps.setLong(1, sendNum);</span>
+<span class="fc" id="L114">				ps.setString(2, trRef);</span>
+<span class="fc" id="L115">				ResultSet rs = ps.executeQuery();</span>
+<span class="fc" id="L116">				rs.next();</span>
+<span class="fc" id="L117">				return mapTransaction(rs);</span>
+<span class="fc" id="L118">			} catch (SQLException e) {</span>
+				// If an SQLException occurs, attempt to rollback
+<span class="pc bpc" id="L120" title="1 of 2 branches missed.">				if (conn != null) {</span>
+					try {
+<span class="fc" id="L122">						System.out.println(&quot;Rolling back the transfer!&quot;);</span>
+<span class="fc" id="L123">						conn.rollback(transferStart);</span>
+<span class="fc" id="L124">					} catch (SQLException ex) {</span>
+						//If another error happens when trying to roll back
+						// alert the user that rollback failed
+						// Could also be the case that retrieving the transaction failed...
+<span class="fc" id="L128">						System.out.println(&quot;Failed to roll back!&quot;);</span>
+					}
+				}
+			}
+<span class="fc" id="L132">			return null;</span>
+		}
+	}
+	
+	// Update the account to contain the new balance
+	// Note that math to calculate the new balance is done in executeTransfer
+	// This is a helper method for withdrawals, deposits, and transfers
+	// Passing in the connection as a parameter should mean that it can
+	// be considered as part of a greater transaction
+	private int updateAccountBalanceByAccNum(double newBalance, long accNum, Connection conn) throws SQLException {
+<span class="fc" id="L142">		String sql = &quot;UPDATE Accounts SET Balance=? WHERE AccountNumber=?&quot;;</span>
+<span class="fc" id="L143">		try (PreparedStatement ps = conn.prepareStatement(sql);) {</span>
+<span class="fc" id="L144">			ps.setDouble(1, newBalance);</span>
+<span class="fc" id="L145">			ps.setLong(2, accNum);</span>
+<span class="fc" id="L146">			int rowsUpd = ps.executeUpdate();</span>
+<span class="pc bpc" id="L147" title="1 of 2 branches missed.">			if (rowsUpd == 1) {</span>
+<span class="fc" id="L148">				System.out.println(&quot;Sucessfully updated account balance!&quot;);</span>
+<span class="fc" id="L149">				return 1;</span>
+			}
+		}
+<span class="nc" id="L152">		return -1;</span>
+	}
+	
+	// Insert a new transaction into the db
+	// Helper method version for sql transactions
+	private int createTransaction(Transaction t, Connection conn) throws SQLException {
+<span class="fc" id="L158">		String sql = &quot;INSERT INTO Transactions(AccountNumber, TransactionType, Amount, TransactionReference) &quot;</span>
+				+ &quot;VALUES (?, ?, ?, ?);&quot;;
+<span class="fc" id="L160">		try (PreparedStatement ps = conn.prepareStatement(sql);) {</span>
+<span class="fc" id="L161">			ps.setLong(1, t.getAccount_number());</span>
+<span class="fc" id="L162">			ps.setString(2, t.getTransaction_type());</span>
+<span class="fc" id="L163">			ps.setDouble(3, t.getAmount());</span>
+<span class="fc" id="L164">			ps.setString(4, t.getTransaction_reference());</span>
+<span class="fc" id="L165">			int rowsUpd = ps.executeUpdate();</span>
+<span class="pc bpc" id="L166" title="1 of 2 branches missed.">			if (rowsUpd == 1) {</span>
+<span class="fc" id="L167">				System.out.println(&quot;Successfully created a transaction!&quot;);</span>
+<span class="fc" id="L168">				return rowsUpd;</span>
+			}
+		}
+<span class="nc" id="L171">		return -1;</span>
+	}
+	
+	// Get a customer by their given id, or return null if they don't exist
+	public Customer getCustomerById(int id) throws SQLException{
+<span class="fc" id="L176">		String sql = &quot;SELECT * FROM Customers WHERE CustomerId = ?&quot;;</span>
+<span class="fc" id="L177">		try (	Connection conn = getConnection();</span>
+<span class="fc" id="L178">				PreparedStatement ps = conn.prepareStatement(sql);</span>
+		){
+<span class="fc" id="L180">			ps.setInt(1, id);</span>
+<span class="fc" id="L181">			try (ResultSet rs = ps.executeQuery()) {</span>
+<span class="fc bfc" id="L182" title="All 2 branches covered.">				if (rs.next()) {</span>
+<span class="fc" id="L183">					return mapCustomer(rs);</span>
+				}
+			}
+<span class="pc bpc" id="L186" title="1 of 2 branches missed.">		}</span>
+<span class="fc" id="L187">		return null;</span>
+	}
+	
+	// Insert a new Account into the db, or -1 if it failed in a weird way that didn't
+	// throw an SQLException
+	// Returns the accountNum
+	public long createAccount(Account a) throws SQLException {
+<span class="fc" id="L194">		String insertSql = &quot;INSERT INTO Accounts(CustomerId, AccountType)&quot;</span>
+				+ &quot;VALUES (?, ?);&quot;;
+		// Get the newest account made by this customer
+<span class="fc" id="L197">		String getAccSql = &quot;SELECT * FROM Accounts WHERE CustomerId = ? &quot;</span>
+				+ &quot;ORDER BY CreatedDate DESC LIMIT 1&quot;;
+<span class="fc" id="L199">		try (	Connection conn = getConnection();</span>
+<span class="fc" id="L200">				PreparedStatement ps = conn.prepareStatement(insertSql);</span>
+<span class="fc" id="L201">				PreparedStatement ps2 = conn.prepareStatement(getAccSql);</span>
+		){
+<span class="fc" id="L203">			ps.setInt(1, a.getCustomerId());</span>
+<span class="fc" id="L204">			ps.setString(2, a.getAccountType());</span>
+<span class="fc" id="L205">			ps2.setInt(1,a.getCustomerId());</span>
+			
+<span class="fc" id="L207">			int rowsUpd = ps.executeUpdate();</span>
+<span class="fc bfc" id="L208" title="All 2 branches covered.">			if (rowsUpd == 1) {</span>
+<span class="fc" id="L209">				try (ResultSet rs = ps2.executeQuery()){</span>
+<span class="fc bfc" id="L210" title="All 2 branches covered.">					if (rs.next()) {</span>
+<span class="fc" id="L211">						Account returnAcc = mapAccount(rs);</span>
+<span class="fc" id="L212">						return returnAcc.getAccountNumber();</span>
+					}
+				}
+			}
+<span class="pc bpc" id="L216" title="2 of 4 branches missed.">		}</span>
+<span class="fc" id="L217">		return -1;</span>
+	}
+	
+	//Get an account from an account number
+	public Account getAccountByAccNum(long accNum) throws SQLException {
+<span class="fc" id="L222">		String sql = &quot;SELECT * FROM Accounts WHERE AccountNumber = ?;&quot;;</span>
+<span class="fc" id="L223">		try (	Connection conn = getConnection();</span>
+<span class="fc" id="L224">				PreparedStatement ps = conn.prepareStatement(sql);</span>
+		) {
+<span class="fc" id="L226">			ps.setLong(1, accNum);</span>
+<span class="fc" id="L227">			try (ResultSet rs = ps.executeQuery()){</span>
+<span class="fc bfc" id="L228" title="All 2 branches covered.">				if(rs.next()) {</span>
+<span class="fc" id="L229">					return mapAccount(rs);</span>
+				}
+			}
+<span class="pc bpc" id="L232" title="1 of 2 branches missed.">		}</span>
+<span class="fc" id="L233">		return null;</span>
+	}
+	
+	//Insert a new transaction into the db
+	public int createTransaction(Transaction t) throws SQLException {
+<span class="fc" id="L238">		String sql = &quot;INSERT INTO Transactions(AccountNumber, TransactionType, Amount, TransactionReference) &quot;</span>
+				+ &quot;VALUES (?, ?, ?, ?);&quot;;
+<span class="fc" id="L240">		try (	Connection conn = getConnection();</span>
+<span class="fc" id="L241">				PreparedStatement ps = conn.prepareStatement(sql);</span>
+		) {
+<span class="fc" id="L243">			ps.setLong(1, t.getAccount_number());</span>
+<span class="fc" id="L244">			ps.setString(2, t.getTransaction_type());</span>
+<span class="fc" id="L245">			ps.setDouble(3, t.getAmount());</span>
+<span class="fc" id="L246">			ps.setString(4, t.getTransaction_reference());</span>
+<span class="fc" id="L247">			int rowsUpd = ps.executeUpdate();</span>
+<span class="fc bfc" id="L248" title="All 2 branches covered.">			if (rowsUpd == 1) {</span>
+<span class="fc" id="L249">				System.out.println(&quot;Successfully created a transaction!&quot;);</span>
+<span class="fc" id="L250">				return rowsUpd;</span>
+			}
+<span class="pc bpc" id="L252" title="1 of 2 branches missed.">		}</span>
+<span class="fc" id="L253">		return -1;</span>
+	}
+	
+	//Get an account's balance from a given account number
+	public double checkBalanceByAccNum(long accNum) throws SQLException {
+<span class="fc" id="L258">		String sql = &quot;SELECT Balance FROM Accounts WHERE AccountNumber=?&quot;;</span>
+<span class="fc" id="L259">		try (	Connection conn = getConnection();</span>
+<span class="fc" id="L260">				PreparedStatement ps = conn.prepareStatement(sql);</span>
+		){
+<span class="fc" id="L262">			ps.setLong(1, accNum);</span>
+<span class="fc" id="L263">			try (ResultSet rs = ps.executeQuery()){</span>
+				// Account number is unique, so this should be fine
+<span class="fc bfc" id="L265" title="All 2 branches covered.">				if (rs.next()) {</span>
+<span class="fc" id="L266">					return rs.getDouble(&quot;Balance&quot;);</span>
+				}
+			}
+<span class="pc bpc" id="L269" title="1 of 2 branches missed.">		}</span>
+<span class="fc" id="L270">		return -1.0;</span>
+	}
+	
+	// Update the account to contain the new balance
+	// Note that math to calculate the new balance is done in BankOperations
+	public int updateAccountBalanceByAccNum(double newBalance, long accNum) throws SQLException {
+<span class="fc" id="L276">		String sql = &quot;UPDATE Accounts SET Balance=? WHERE AccountNumber=?&quot;;</span>
+<span class="fc" id="L277">		try (	Connection conn = getConnection();</span>
+<span class="fc" id="L278">				PreparedStatement ps = conn.prepareStatement(sql);</span>
+		){
+<span class="fc" id="L280">			ps.setDouble(1,newBalance);</span>
+<span class="fc" id="L281">			ps.setLong(2, accNum);</span>
+<span class="fc" id="L282">			int rowsUpd = ps.executeUpdate();</span>
+<span class="fc bfc" id="L283" title="All 2 branches covered.">			if (rowsUpd == 1) {</span>
+<span class="fc" id="L284">				System.out.println(&quot;Sucessfully updated account balance!&quot;);</span>
+<span class="fc" id="L285">				return 1;</span>
+			}
+<span class="pc bpc" id="L287" title="1 of 2 branches missed.">		}</span>
+<span class="fc" id="L288">		return -1;</span>
+	}
+	
+	//Get all transactions associated with the given accNum
+	public List&lt;Transaction&gt; getTransactionHistory(long accNum) throws SQLException {
+<span class="fc" id="L293">		String sql = &quot;SELECT * FROM Transactions WHERE AccountNumber=?&quot;;</span>
+<span class="fc" id="L294">		List&lt;Transaction&gt; transactions = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L295">		try (	Connection conn = getConnection();</span>
+<span class="fc" id="L296">				PreparedStatement ps = conn.prepareStatement(sql);</span>
+		){
+<span class="fc" id="L298">			ps.setLong(1, accNum);</span>
+<span class="fc" id="L299">			try (ResultSet rs = ps.executeQuery()) {</span>
+<span class="fc bfc" id="L300" title="All 2 branches covered.">				while(rs.next()) {</span>
+<span class="fc" id="L301">					Transaction t = mapTransaction(rs);</span>
+<span class="fc" id="L302">					transactions.add(t);</span>
+				}
+			}
+		}
+<span class="fc" id="L306">		return transactions;</span>
+	}
+	
+	//Check if the given email is in the database
+	public boolean isEmailInDB(String email) throws SQLException {
+<span class="fc" id="L311">		String sql = &quot;SELECT Email FROM Customers WHERE Email=?;&quot;;</span>
+<span class="fc" id="L312">		try (	Connection conn = getConnection();</span>
+<span class="fc" id="L313">				PreparedStatement ps = conn.prepareStatement(sql);</span>
+		){
+<span class="fc" id="L315">			ps.setString(1, email);</span>
+<span class="fc" id="L316">			try (ResultSet rs = ps.executeQuery()){</span>
+<span class="fc" id="L317">				boolean emailPresent = rs.next();</span>
+<span class="fc" id="L318">				return emailPresent;</span>
+			}
+		}
+	}
+	
+	//Check if the given id is in the database
+	public boolean customerIdExists(int id) throws SQLException {
+<span class="fc" id="L325">		String sql = &quot;SELECT CustomerId FROM Customers WHERE CustomerId=?;&quot;;</span>
+<span class="fc" id="L326">		try (	Connection conn = getConnection();</span>
+<span class="fc" id="L327">				PreparedStatement ps = conn.prepareStatement(sql);</span>
+		){
+<span class="fc" id="L329">			ps.setInt(1, id);</span>
+<span class="fc" id="L330">			try(ResultSet rs = ps.executeQuery()){</span>
+<span class="fc" id="L331">				return rs.next();</span>
+			}
+		}
+	}
+	
+	//Check if the given accNum is in the database
+	public boolean accountNumExists(long accNum) throws SQLException {
+<span class="fc" id="L338">		String sql = &quot;SELECT AccountNumber FROM Accounts WHERE AccountNumber=?;&quot;;</span>
+<span class="fc" id="L339">		try(	Connection conn = getConnection();</span>
+<span class="fc" id="L340">				PreparedStatement ps = conn.prepareStatement(sql)</span>
+		){
+<span class="fc" id="L342">			ps.setLong(1, accNum);</span>
+<span class="fc" id="L343">			try (ResultSet rs = ps.executeQuery()) {</span>
+<span class="fc" id="L344">				return rs.next();</span>
+			}
+		}
+	}
+	
+	public List&lt;Account&gt; getAccountsByCustomerId(int custId) throws SQLException{
+<span class="fc" id="L350">		String sql = &quot;SELECT * FROM Accounts WHERE CustomerId=?;&quot;;</span>
+<span class="fc" id="L351">		List&lt;Account&gt; connectedAccounts = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L352">		try (	Connection conn = getConnection();</span>
+<span class="fc" id="L353">				PreparedStatement ps = conn.prepareStatement(sql);</span>
+		) {
+<span class="fc" id="L355">			ps.setInt(1, custId);</span>
+<span class="fc" id="L356">			try (ResultSet rs = ps.executeQuery()) {</span>
+<span class="fc bfc" id="L357" title="All 2 branches covered.">				while(rs.next()) {</span>
+<span class="fc" id="L358">					Account t = mapAccount(rs);</span>
+<span class="fc" id="L359">					connectedAccounts.add(t);</span>
+				}
+			}
+		}
+<span class="fc" id="L363">		return connectedAccounts;</span>
+	}
+	
+	
+	/** HELPER METHODS BELOW THIS POINT **/
+	private Customer mapCustomer(ResultSet rs) throws SQLException{
+<span class="fc" id="L369">		return new Customer(rs.getInt(&quot;CustomerId&quot;),</span>
+<span class="fc" id="L370">					rs.getString(&quot;CustomerName&quot;),</span>
+<span class="fc" id="L371">					rs.getString(&quot;Email&quot;),</span>
+<span class="fc" id="L372">					rs.getString(&quot;Phone&quot;));</span>
+		
+	}
+	
+	private Account mapAccount(ResultSet rs) throws SQLException {
+<span class="fc" id="L377">		LocalDateTime ldt = convertTimeFromDB(rs.getTimestamp(&quot;CreatedDate&quot;));</span>
+<span class="fc bfc" id="L378" title="All 2 branches covered.">		if (rs.getString(&quot;AccountType&quot;).equals(&quot;Savings&quot;)) {</span>
+<span class="fc" id="L379">			return new SavingsAccount(rs.getLong(&quot;AccountNumber&quot;),</span>
+<span class="fc" id="L380">					rs.getInt(&quot;CustomerId&quot;),</span>
+<span class="fc" id="L381">					rs.getDouble(&quot;Balance&quot;),</span>
+<span class="fc" id="L382">					ldt);</span>
+		}
+		else {
+<span class="fc" id="L385">			return new CurrentAccount(rs.getLong(&quot;AccountNumber&quot;),</span>
+<span class="fc" id="L386">					rs.getInt(&quot;CustomerId&quot;),</span>
+<span class="fc" id="L387">					rs.getDouble(&quot;Balance&quot;),</span>
+<span class="fc" id="L388">					ldt);</span>
+		}
+	}
+	
+	private Transaction mapTransaction(ResultSet rs) throws SQLException {
+<span class="fc" id="L393">		LocalDateTime ldt = convertTimeFromDB(rs.getTimestamp(&quot;TransactionDate&quot;));</span>
+<span class="fc" id="L394">		return new Transaction(</span>
+<span class="fc" id="L395">				rs.getInt(&quot;TransactionId&quot;),</span>
+<span class="fc" id="L396">				rs.getLong(&quot;AccountNumber&quot;),</span>
+<span class="fc" id="L397">				rs.getString(&quot;TransactionType&quot;),</span>
+<span class="fc" id="L398">				rs.getDouble(&quot;Amount&quot;),</span>
+<span class="fc" id="L399">				rs.getString(&quot;TransactionReference&quot;),</span>
+<span class="fc" id="L400">				ldt);</span>
+	}
+	
+	private LocalDateTime convertTimeFromDB(Timestamp ts) {
+<span class="fc" id="L404">		return ts.toLocalDateTime();</span>
+	}
+	
+	// Gets the highest transaction number from the database
+	// Separate from transactionid because transfers will use the same number
+	public long getHighestTransactionNum() throws SQLException {
+<span class="fc" id="L410">		String sql = &quot;SELECT REGEXP_SUBSTR(TransactionReference, \&quot;[0-9]+\&quot;) AS transferNum&quot;</span>
+				+ &quot; FROM Transactions ORDER BY transferNum DESC;&quot;;
+<span class="fc" id="L412">		try (	Connection conn = getConnection();</span>
+<span class="fc" id="L413">				PreparedStatement ps = conn.prepareStatement(sql);</span>
+<span class="fc" id="L414">				ResultSet rs = ps.executeQuery();</span>
+		){
+<span class="fc" id="L416">			long nextNum = -1;</span>
+<span class="fc bfc" id="L417" title="All 2 branches covered.">			if (rs.next()) {</span>
+<span class="fc" id="L418">				nextNum = Long.parseLong(rs.getString(1));</span>
+<span class="fc" id="L419">			} else {</span>
+<span class="fc" id="L420">				nextNum = 1;</span>
+			}
+<span class="fc" id="L422">			return nextNum;</span>
+		}
+	}
+	
+	private String tRefBuilder(long trRef, long sendingAcc, long receiveAcc) {
+<span class="fc" id="L427">		return trRef + &quot;:&quot; + sendingAcc + &quot;:&quot; + receiveAcc;</span>
+	}
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>
