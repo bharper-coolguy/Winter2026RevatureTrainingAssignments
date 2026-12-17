@@ -1,0 +1,336 @@
+Prompt: Generate JUnit tests for failure conditions in BankOperations.java using Mockito, as demonstrated in the already written code in TestBankOperations.java. TESTTransferMoney.txt is an example of the hard-coded test cases, with this one being used in testTransferMoneySuccess(). Please follow the same format in writing additional tests.
+
+Response:
+Below is a set of additional JUnit tests following the existing format. Since file editing is not available in this mode, this can be added inside TestBankOperations.java, with supporting .txt files under resources/BankOpsTestFiles/.
+@Test
+void testCreateCustomerDuplicateEmailFailure() {
+	try (Scanner scan = new Scanner(new File(testFilesLocation + "TESTCreateCustomerDuplicateEmail.txt"))) {
+		when(dbc.isEmailInDB("test@test.com")).thenReturn(true);
+
+		assertThrows(InvalidAccountException.class,
+				() -> bankOps.createCustomer(scan));
+
+		String expectedOutput =
+				"Please enter your name: \r\n"
+				+ "Please enter your email: \r\n";
+		assertEquals(expectedOutput, outContent.toString());
+	} catch (FileNotFoundException e) {
+		assertTrue(false, "Test file not found!");
+	} catch (SQLException e) {
+		assertTrue(false, "SQLException thrown!");
+	} catch (InvalidAccountException e) {
+		// Expected for this test.
+	}
+}
+
+@Test
+void testCreateAccountInvalidCustomerFailure() {
+	try (Scanner scan = new Scanner(new File(testFilesLocation + "TESTCreateAccountInvalidCustomer.txt"))) {
+		when(dbc.customerIdExists(999)).thenReturn(false);
+
+		bankOps.createBankAccount(scan);
+
+		String expectedOutput =
+				"Please enter your customer ID: \r\n"
+				+ "Entered ID number doesn't exist!\r\n"
+				+ "Please enter your customer ID: \r\n";
+		assertEquals(expectedOutput, outContent.toString());
+	} catch (FileNotFoundException e) {
+		assertTrue(false, "Test file not found!");
+	} catch (SQLException e) {
+		assertTrue(false, "SQLException thrown!");
+	}
+}
+
+@Test
+void testViewCustomerDetailsInvalidCustomerFailure() {
+	try (Scanner scan = new Scanner(new File(testFilesLocation + "TESTViewCustomerDetailsInvalid.txt"))) {
+		when(dbc.customerIdExists(999)).thenReturn(false);
+
+		bankOps.viewCustomerDetails(scan);
+
+		String expectedOutput =
+				"Please enter your customer ID: \r\n"
+				+ "Entered ID number doesn't exist!\r\n"
+				+ "Please enter your customer ID: \r\n";
+		assertEquals(expectedOutput, outContent.toString());
+	} catch (FileNotFoundException e) {
+		assertTrue(false, "Test file not found!");
+	} catch (SQLException e) {
+		assertTrue(false, "SQLException thrown!");
+	}
+}
+
+@Test
+void testDepositInvalidAccountFailure() {
+	try (Scanner scan = new Scanner(new File(testFilesLocation + "TESTDepositInvalidAccount.txt"))) {
+		when(dbc.accountNumExists(999L)).thenReturn(false);
+
+		assertThrows(InvalidAccountException.class,
+				() -> bankOps.depositMoney(scan));
+
+		String expectedOutput =
+				"Please enter your account number: \r\n"
+				+ "Entered account number doesn't exist!\r\n";
+		assertEquals(expectedOutput, outContent.toString());
+	} catch (FileNotFoundException e) {
+		assertTrue(false, "Test file not found!");
+	} catch (SQLException e) {
+		assertTrue(false, "SQLException thrown!");
+	} catch (InvalidAccountException e) {
+		// Expected for this test.
+	}
+}
+
+@Test
+void testDepositZeroAmountFailure() {
+	try (Scanner scan = new Scanner(new File(testFilesLocation + "TESTDepositZero.txt"))) {
+		when(dbc.accountNumExists(1L)).thenReturn(true);
+
+		bankOps.depositMoney(scan);
+
+		String expectedOutput =
+				"Please enter your account number: \r\n"
+				+ "Please enter the amount to deposit: \r\n"
+				+ "Please enter a positive and non-zero amount.\r\n";
+		assertEquals(expectedOutput, outContent.toString());
+	} catch (FileNotFoundException e) {
+		assertTrue(false, "Test file not found!");
+	} catch (SQLException e) {
+		assertTrue(false, "SQLException thrown!");
+	} catch (InvalidAccountException e) {
+		assertTrue(false, "InvalidAccountException thrown!");
+	}
+}
+
+@Test
+void testWithdrawInvalidAccountFailure() {
+	try (Scanner scan = new Scanner(new File(testFilesLocation + "TESTWithdrawInvalidAccount.txt"))) {
+		when(dbc.accountNumExists(999L)).thenReturn(false);
+
+		assertThrows(InvalidAccountException.class,
+				() -> bankOps.withdrawMoney(scan));
+
+		String expectedOutput =
+				"Please enter your account number: \r\n"
+				+ "Entered account number doesn't exist!\r\n";
+		assertEquals(expectedOutput, outContent.toString());
+	} catch (FileNotFoundException e) {
+		assertTrue(false, "Test file not found!");
+	} catch (SQLException e) {
+		assertTrue(false, "SQLException thrown!");
+	} catch (InvalidAccountException e) {
+		// Expected for this test.
+	} catch (InsufficientBalanceException e) {
+		assertTrue(false, "InsufficientBalanceException thrown!");
+	}
+}
+
+@Test
+void testWithdrawInsufficientBalanceFailure() {
+	LocalDateTime t1 = LocalDateTime.of(2026, 6, 15, 12, 30);
+	Account acc = new SavingsAccount(1L, 1, 150.0, t1);
+
+	try (Scanner scan = new Scanner(new File(testFilesLocation + "TESTWithdrawInsufficient.txt"))) {
+		when(dbc.accountNumExists(1L)).thenReturn(true);
+		when(dbc.getAccountByAccNum(1L)).thenReturn(acc);
+
+		assertThrows(InsufficientBalanceException.class,
+				() -> bankOps.withdrawMoney(scan));
+
+		String expectedOutput =
+				"Please enter your account number: \r\n"
+				+ "Please enter the amount to withdraw: \r\n";
+		assertEquals(expectedOutput, outContent.toString());
+	} catch (FileNotFoundException e) {
+		assertTrue(false, "Test file not found!");
+	} catch (SQLException e) {
+		assertTrue(false, "SQLException thrown!");
+	} catch (InvalidAccountException e) {
+		assertTrue(false, "InvalidAccountException thrown!");
+	} catch (InsufficientBalanceException e) {
+		// Expected for this test.
+	}
+}
+
+@Test
+void testCheckBalanceInvalidAccountFailure() {
+	try (Scanner scan = new Scanner(new File(testFilesLocation + "TESTCheckBalanceInvalid.txt"))) {
+		when(dbc.accountNumExists(999L)).thenReturn(false);
+
+		assertThrows(InvalidAccountException.class,
+				() -> bankOps.checkBalance(scan));
+
+		String expectedOutput =
+				"Please enter your account number: \r\n"
+				+ "Entered account number doesn't exist!\r\n";
+		assertEquals(expectedOutput, outContent.toString());
+	} catch (FileNotFoundException e) {
+		assertTrue(false, "Test file not found!");
+	} catch (SQLException e) {
+		assertTrue(false, "SQLException thrown!");
+	} catch (InvalidAccountException e) {
+		// Expected for this test.
+	}
+}
+
+@Test
+void testTransferSameAccountFailure() {
+	try (Scanner scan = new Scanner(new File(testFilesLocation + "TESTTransferSameAccount.txt"))) {
+		when(dbc.accountNumExists(1L)).thenReturn(true);
+
+		assertThrows(InvalidAccountException.class,
+				() -> bankOps.transferMoney(scan));
+
+		String expectedOutput =
+				"Enter account # for the sending account: \r\n"
+				+ "Please enter your account number: \r\n"
+				+ "Enter account # for the receiving account: \r\n"
+				+ "Please enter your account number: \r\n";
+		assertEquals(expectedOutput, outContent.toString());
+	} catch (FileNotFoundException e) {
+		assertTrue(false, "Test file not found!");
+	} catch (SQLException e) {
+		assertTrue(false, "SQLException thrown!");
+	} catch (InsufficientBalanceException e) {
+		assertTrue(false, "InsufficientBalanceException thrown!");
+	} catch (InvalidAccountException e) {
+		// Expected for this test.
+	}
+}
+
+@Test
+void testTransferInvalidReceivingAccountFailure() {
+	try (Scanner scan = new Scanner(new File(testFilesLocation + "TESTTransferInvalidReceiving.txt"))) {
+		when(dbc.accountNumExists(1L)).thenReturn(true);
+		when(dbc.accountNumExists(999L)).thenReturn(false);
+
+		assertThrows(InvalidAccountException.class,
+				() -> bankOps.transferMoney(scan));
+
+		String expectedOutput =
+				"Enter account # for the sending account: \r\n"
+				+ "Please enter your account number: \r\n"
+				+ "Enter account # for the receiving account: \r\n"
+				+ "Please enter your account number: \r\n"
+				+ "Entered account number doesn't exist!\r\n";
+		assertEquals(expectedOutput, outContent.toString());
+	} catch (FileNotFoundException e) {
+		assertTrue(false, "Test file not found!");
+	} catch (SQLException e) {
+		assertTrue(false, "SQLException thrown!");
+	} catch (InsufficientBalanceException e) {
+		assertTrue(false, "InsufficientBalanceException thrown!");
+	} catch (InvalidAccountException e) {
+		// Expected for this test.
+	}
+}
+
+@Test
+void testTransferInsufficientBalanceFailure() {
+	LocalDateTime t1 = LocalDateTime.of(2026, 6, 15, 12, 30);
+	Account acc = new SavingsAccount(1L, 1, 150.0, t1);
+
+	try (Scanner scan = new Scanner(new File(testFilesLocation + "TESTTransferInsufficient.txt"))) {
+		when(dbc.accountNumExists(1L)).thenReturn(true);
+		when(dbc.accountNumExists(2L)).thenReturn(true);
+		when(dbc.getAccountByAccNum(1L)).thenReturn(acc);
+
+		assertThrows(InsufficientBalanceException.class,
+				() -> bankOps.transferMoney(scan));
+
+		String expectedOutput =
+				"Enter account # for the sending account: \r\n"
+				+ "Please enter your account number: \r\n"
+				+ "Enter account # for the receiving account: \r\n"
+				+ "Please enter your account number: \r\n"
+				+ "Please enter the amount to transfer: \r\n"
+				+ "You cannot transfer more money than you have in your account\r\n";
+		assertEquals(expectedOutput, outContent.toString());
+	} catch (FileNotFoundException e) {
+		assertTrue(false, "Test file not found!");
+	} catch (SQLException e) {
+		assertTrue(false, "SQLException thrown!");
+	} catch (InsufficientBalanceException e) {
+		// Expected for this test.
+	} catch (InvalidAccountException e) {
+		assertTrue(false, "InvalidAccountException thrown!");
+	}
+}
+
+@Test
+void testViewHistoryInvalidAccountFailure() {
+	try (Scanner scan = new Scanner(new File(testFilesLocation + "TESTViewHistoryInvalid.txt"))) {
+		when(dbc.accountNumExists(999L)).thenReturn(false);
+
+		assertThrows(InvalidAccountException.class,
+				() -> bankOps.viewHistory(scan));
+
+		String expectedOutput =
+				"Please enter your account number: \r\n"
+				+ "Entered account number doesn't exist!\r\n";
+		assertEquals(expectedOutput, outContent.toString());
+	} catch (FileNotFoundException e) {
+		assertTrue(false, "Test file not found!");
+	} catch (SQLException e) {
+		assertTrue(false, "SQLException thrown!");
+	} catch (InvalidAccountException e) {
+		// Expected for this test.
+	}
+}
+
+Suggested hard-coded test files
+
+Place these files in resources/BankOpsTestFiles/:
+
+TESTCreateCustomerDuplicateEmail.txt
+Test
+test@test.com
+
+TESTCreateAccountInvalidCustomer.txt
+999
+1
+s
+
+TESTViewCustomerDetailsInvalid.txt
+999
+1
+n
+
+TESTDepositInvalidAccount.txt
+999
+
+TESTDepositZero.txt
+1
+0
+100
+
+TESTWithdrawInvalidAccount.txt
+999
+
+TESTWithdrawInsufficient.txt
+1
+1000
+
+TESTCheckBalanceInvalid.txt
+999
+
+TESTTransferSameAccount.txt
+1
+1
+100
+
+TESTTransferInvalidReceiving.txt
+1
+999
+100
+
+TESTTransferInsufficient.txt
+1
+2
+1000
+
+TESTViewHistoryInvalid.txt
+999
+
+The loop-based tests in verifyId, verifyAccountNum, verifyDeposit, verifyWithdraw, and verifyTransfer can hang or behave differently depending on input. Each failure test should therefore include a valid recovery value after an invalid value only when testing the recovery behavior; otherwise, use assertThrows so the test ends immediately when the exception is thrown.
