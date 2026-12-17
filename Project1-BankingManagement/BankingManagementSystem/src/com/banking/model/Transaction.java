@@ -91,6 +91,9 @@ public class Transaction {
 		private String prettifyAccountNumber(String accNum) {
 			// Add zeroes in front of account number, up to 7 digits
 			accNum = accNum.trim();
+			if (accNum == "LOCAL") {
+				return "LOCAL";
+			}
 			if (accNum.length() < 7) {
 				int startLength = accNum.length();
 				for (int i = 0; i < 7 - startLength; i++) {
