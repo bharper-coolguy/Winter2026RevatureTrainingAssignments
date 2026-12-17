@@ -176,6 +176,8 @@ public class BankOperations {
 		
 		//Display all transaction information for all transactions
 		history.stream().forEach(System.out::println);
+		// Eat the extra input:
+		scan.nextLine();
 	}
 	
 	/**Helper methods below this point**/
