@@ -25,3 +25,10 @@
 | 23 | Weather Observation Station 9 | Easy | 12/18/26 | MySQL | HackerRank | Yes |
 | 24 | Weather Observation Station 10 | Easy | 12/18/26 | MySQL | HackerRank | Yes |
 | 25 | Weather Observation Station 11 | Easy | 12/18/26 | MySQL | HackerRank | Yes |
+| 26 | Weather Observation Station 12 | Easy | 12/18/26 | MySQL | HackerRank | Yes |
+| 27 | Higher Than 75 Marks | Easy | 12/18/26 | MySQL | HackerRank | Yes |
+| 28 | Employee Names | Easy | 12/18/26 | MySQL | HackerRank | Yes |
+| 29 | Employee Salaries | Easy | 12/18/26 | MySQL | HackerRank | Yes |
+| 30 | Type of Triangle | Easy | 12/18/26 | MySQL | HackerRank | Yes |
+| 31 | The PADS | Medium | 12/18/26 | MySQL | HackerRank | Yes |
+| 32 | Occupations | Medium | 12/18/26 | MySQL | HackerRank | Yes |
