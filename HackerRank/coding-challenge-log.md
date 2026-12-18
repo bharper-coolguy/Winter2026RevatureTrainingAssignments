@@ -41,3 +41,14 @@
 | 39 | Japan Population | Easy | 12/18/26 | MySQL | HackerRank | Yes |
 | 40 | Population Density Difference | Easy | 12/18/26 | MySQL | HackerRank | Yes |
 | 41 | The Blunder | Easy | 12/18/26 | MySQL | HackerRank | Yes |
+| 42 | Top Earners | Easy | 12/18/26 | MySQL | HackerRank | Yes |
+| 43 | Weather Observation Station 2 | Easy | 12/18/26 | MySQL | HackerRank | Yes |
+| 44 | Weather Observation Station 13 | Easy | 12/18/26 | MySQL | HackerRank | Yes |
+| 45 | Weather Observation Station 14 | Easy | 12/18/26 | MySQL | HackerRank | Yes |
+| 46 | Weather Observation Station 15 | Easy | 12/18/26 | MySQL | HackerRank | Yes |
+| 47 | Weather Observation Station 16 | Easy | 12/18/26 | MySQL | HackerRank | Yes |
+| 48 | Weather Observation Station 17 | Easy | 12/18/26 | MySQL | HackerRank | Yes |
+| 49 | Weather Observation Station 18 | Medium | 12/18/26 | MySQL | HackerRank | Yes |
+| 50 | Weather Observation Station 19 | Medium | 12/18/26 | MySQL | HackerRank | Yes |
+| 51 | Weather Observation Station 20 | Medium | 12/18/26 | MySQL | HackerRank | Yes |
+| 52 | Population Census | Easy | 12/18/26 | MySQL | HackerRank | Yes |
