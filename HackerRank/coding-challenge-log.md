@@ -9,3 +9,7 @@
 | 7 | Java Loops II | Easy | 12/15/26 | Java | HackerRank | Yes |
 | 8 | Java Datatypes | Easy | 12/16/26 | Java | HackerRank | Yes |
 | 9 | java End-of-file | Easy | 12/17/26 | Java | HackerRank | Yes |
+| 10 | Revising the Select Query I | Easy | 12/18/26 | SQL | HackerRank | Yes |
+| 11 | Revising the Select Query II | Easy | 12/18/26 | SQL | HackerRank | Yes |
+| 12 | Select All | Easy | 12/18/26 | SQL | HackerRank | Yes |
+| 13 | Select By ID | Easy | 12/18/26 | SQL | HackerRank | Yes |
