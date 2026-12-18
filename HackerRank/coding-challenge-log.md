@@ -13,3 +13,6 @@
 | 11 | Revising the Select Query II | Easy | 12/18/26 | SQL | HackerRank | Yes |
 | 12 | Select All | Easy | 12/18/26 | SQL | HackerRank | Yes |
 | 13 | Select By ID | Easy | 12/18/26 | SQL | HackerRank | Yes |
+| 14 | Japanese Cities' Attributes | Easy | 12/18/26 | SQL | HackerRank | Yes |
+| 15 | Japanese Cities' Names | Easy | 12/18/26 | SQL | HackerRank | Yes |
+| 16 | Weather Observation Station I | 12/18/26 | SQL | HackerRank | Yes |
