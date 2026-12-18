@@ -9,10 +9,19 @@
 | 7 | Java Loops II | Easy | 12/15/26 | Java | HackerRank | Yes |
 | 8 | Java Datatypes | Easy | 12/16/26 | Java | HackerRank | Yes |
 | 9 | java End-of-file | Easy | 12/17/26 | Java | HackerRank | Yes |
-| 10 | Revising the Select Query I | Easy | 12/18/26 | SQL | HackerRank | Yes |
-| 11 | Revising the Select Query II | Easy | 12/18/26 | SQL | HackerRank | Yes |
-| 12 | Select All | Easy | 12/18/26 | SQL | HackerRank | Yes |
-| 13 | Select By ID | Easy | 12/18/26 | SQL | HackerRank | Yes |
-| 14 | Japanese Cities' Attributes | Easy | 12/18/26 | SQL | HackerRank | Yes |
-| 15 | Japanese Cities' Names | Easy | 12/18/26 | SQL | HackerRank | Yes |
-| 16 | Weather Observation Station I | 12/18/26 | SQL | HackerRank | Yes |
+| 10 | Revising the Select Query I | Easy | 12/18/26 | MySQL | HackerRank | Yes |
+| 11 | Revising the Select Query II | Easy | 12/18/26 | MySQL | HackerRank | Yes |
+| 12 | Select All | Easy | 12/18/26 | MySQL | HackerRank | Yes |
+| 13 | Select By ID | Easy | 12/18/26 | MySQL | HackerRank | Yes |
+| 14 | Japanese Cities' Attributes | Easy | 12/18/26 | MySQL | HackerRank | Yes |
+| 15 | Japanese Cities' Names | Easy | 12/18/26 | MySQL | HackerRank | Yes |
+| 16 | Weather Observation Station 1 | Easy | 12/18/26 | MySQL | HackerRank | Yes |
+| 17 | Weather Observation Station 3 | Easy | 12/18/26 | MySQL | HackerRank | Yes |
+| 18 | Weather Observation Station 4 | Easy | 12/18/26 | MySQL | HackerRank | Yes |
+| 19 | Weather Observation Station 5 | Easy | 12/18/26 | MySQL | HackerRank | Yes |
+| 20 | Weather Observation Station 6 | Easy | 12/18/26 | MySQL | HackerRank | Yes |
+| 21 | Weather Observation Station 7 | Easy | 12/18/26 | MySQL | HackerRank | Yes |
+| 22 | Weather Observation Station 8 | Easy | 12/18/26 | MySQL | HackerRank | Yes |
+| 23 | Weather Observation Station 9 | Easy | 12/18/26 | MySQL | HackerRank | Yes |
+| 24 | Weather Observation Station 10 | Easy | 12/18/26 | MySQL | HackerRank | Yes |
+| 25 | Weather Observation Station 11 | Easy | 12/18/26 | MySQL | HackerRank | Yes |
