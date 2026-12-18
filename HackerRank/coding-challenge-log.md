@@ -32,3 +32,12 @@
 | 30 | Type of Triangle | Easy | 12/18/26 | MySQL | HackerRank | Yes |
 | 31 | The PADS | Medium | 12/18/26 | MySQL | HackerRank | Yes |
 | 32 | Occupations | Medium | 12/18/26 | MySQL | HackerRank | Yes |
+| 33 | Binary Tree Nodes | Medium | 12/18/26 | MySQL | HackerRank | Yes |
+| 34 | New Companies | Medium | 12/18/26 | MySQL | HackerRank | Yes |
+| 35 | Revising Aggregations - The Count Function | Easy | 12/18/26 | MySQL | HackerRank | Yes |
+| 36 | Revising Aggregations - The Sum Function | Easy | 12/18/26 | MySQL | HackerRank | Yes |
+| 37 | Revising Aggregations - Averages | Easy | 12/18/26 | MySQL | HackerRank | Yes |
+| 38 | Average Population | Easy | 12/18/26 | MySQL | HackerRank | Yes |
+| 39 | Japan Population | Easy | 12/18/26 | MySQL | HackerRank | Yes |
+| 40 | Population Density Difference | Easy | 12/18/26 | MySQL | HackerRank | Yes |
+| 41 | The Blunder | Easy | 12/18/26 | MySQL | HackerRank | Yes |
