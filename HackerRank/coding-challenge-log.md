@@ -52,3 +52,4 @@
 | 50 | Weather Observation Station 19 | Medium | 12/18/26 | MySQL | HackerRank | Yes |
 | 51 | Weather Observation Station 20 | Medium | 12/18/26 | MySQL | HackerRank | Yes |
 | 52 | Population Census | Easy | 12/18/26 | MySQL | HackerRank | Yes |
+| 53 | Java Static Initializer Block | Easy | 12/18/26 | Java | HackerRank | Yes |
