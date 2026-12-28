@@ -55,3 +55,4 @@
 | 53 | Java Static Initializer Block | Easy | 12/21/26 | Java | HackerRank | Yes |
 | 54 | Java Int to String | Easy | 12/22/26 | Java | HackerRank | Yes |
 | 55 | Java Date and Time | Easy | 12/28/26 | Java | HackerRank | Yes |
+| 56 | Java Currency Formatter | Easy | 12/28/26 | Java | HackerRank | Yes |
