@@ -57,3 +57,5 @@
 | 55 | Java Date and Time | Easy | 12/28/26 | Java | HackerRank | Yes |
 | 56 | Java Currency Formatter | Easy | 12/28/26 | Java | HackerRank | Yes |
 | 57 | Pattern Syntax Checker | Easy | 12/28/26 | Java | HackerRank | Yes |
+| 58 | Java Strings Introduction | Easy | 12/30/26 | Java | HackerRank | Yes |
+| 59 | Java Substring | Easy | 12/30/26 | Java | HackerRank | Yes |
